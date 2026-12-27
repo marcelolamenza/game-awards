@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function eventDoc(eventId) { return get(/databases/$(database)/documents/events/$(eventId)); }
+    function validVote(eventId, categoryId) {
+      let e = eventDoc(eventId).data;
+      return e.status == 'open'
+        && categoryId in e.nomineeIdsByCategory.keys()
+        && request.resource.data.nomineeId in e.nomineeIdsByCategory[categoryId]
+        && request.resource.data.voterId == request.auth.uid
+        && request.resource.data.voterName is string
+        && request.resource.data.voterName.size() > 0
+        && request.resource.data.eventId == eventId
+        && request.resource.data.categoryId == categoryId;
+    }
+    match /events/{eventId} {
+      allow read: if true;
+      allow create: if signedIn() && request.resource.data.ownerId == request.auth.uid;
+      allow update, delete: if signedIn() && resource.data.ownerId == request.auth.uid;
+      match /votes/{voteId} {
+        allow read: if signedIn();
+        allow create, update: if signedIn()
+          && voteId == request.resource.data.categoryId + '_' + request.auth.uid
+          && validVote(eventId, request.resource.data.categoryId);
+        allow delete: if signedIn()
+          && voteId.matches('.*_' + request.auth.uid + '$')
+          && eventDoc(eventId).data.status == 'open';
+      }
+    }
+  }
+}
