@@ -7,3 +7,4 @@
 @keyframes winner-arrive{0%{opacity:0;transform:scale(.88);filter:brightness(.45)}65%{opacity:1;filter:brightness(1.25)}100%{transform:scale(1);filter:brightness(1)}}@keyframes winner-photo{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
 @media(max-width:600px){.image-field-row{align-items:stretch;flex-direction:column}.winner-scene .winner-person img{height:min(230px,32vh);width:min(360px,80vw)}.winner-scene>h2{font-size:31px;margin-bottom:20px}.winner-scene .winner-person h3{font-size:34px}}
 .confirm-vote{margin:12px 0 0 33px}
+.show-voter-count{color:var(--gold-bright);font-size:9px;white-space:nowrap}
