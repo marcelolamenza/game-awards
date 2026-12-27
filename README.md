@@ -22,7 +22,7 @@ Sem configuração Firebase, a aplicação funciona em modo local com `localStor
 
 1. Crie um projeto no Firebase e um banco Cloud Firestore.
 2. Em Authentication, habilite o provedor **Anonymous**.
-3. Cadastre um app Web e copie as configurações para um arquivo `.env` baseado em `.env.example` (`VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, `VITE_FIREBASE_APP_ID`).
+3. Cadastre um app Web e copie as configurações para um arquivo `.env` baseado em `.env.example` (`VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, `VITE_FIREBASE_APP_ID`). Para o GitHub Pages, cadastre esses mesmos seis valores em **Settings → Secrets and variables → Actions → Repository secrets**. O deploy agora falha com o nome dos secrets que faltarem, em vez de publicar silenciosamente uma versão sem sincronização.
 4. Publique `firestore.rules` no Firestore Rules antes de habilitar participantes e `storage.rules` no Firebase Storage Rules para permitir upload de imagens.
 5. Reinicie o servidor Vite. Os valores `VITE_*` são públicos no bundle; nunca coloque credenciais administrativas neles.
 
